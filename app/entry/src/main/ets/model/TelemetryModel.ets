@@ -40,12 +40,23 @@ export class EventLogItem {
   public id: number = 0;
   public timestamp: string = '';
   public message: string = '';
-  public level: 'info' | 'warn' | 'alarm' = 'info';
+  public level: 'info' | 'warn' | 'alarm' | 'cmd' | 'key' | 'recovery' = 'info';
 
-  constructor(id: number, timestamp: string, message: string, level: 'info' | 'warn' | 'alarm' = 'info') {
+  constructor(id: number, timestamp: string, message: string, level: 'info' | 'warn' | 'alarm' | 'cmd' | 'key' | 'recovery' = 'info') {
     this.id = id;
     this.timestamp = timestamp;
     this.message = message;
     this.level = level;
   }
 }
+
+export class AlertItem {
+  public id: number = 0;
+  public device_id: string = '';
+  public level: string = '';
+  public message: string = '';
+  public created_at: string = '';
+
+  constructor() {}
+}
+

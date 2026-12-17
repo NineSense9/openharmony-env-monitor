@@ -31,6 +31,7 @@ export class Constants {
   public static readonly COLOR_GREEN: string = '#10B981';
   public static readonly COLOR_YELLOW: string = '#F59E0B';
   public static readonly COLOR_RED: string = '#EF4444';
+  public static readonly COLOR_PURPLE: string = '#C084FC';
   public static readonly COLOR_WHITE: string = '#F8FAFC';
   public static readonly COLOR_MUTED: string = '#64748B';
 }

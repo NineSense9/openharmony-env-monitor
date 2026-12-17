@@ -1,6 +1,6 @@
 import http from '@ohos.net.http';
 import { Constants } from './Constants';
-import { TelemetryData, CommandPayload } from '../model/TelemetryModel';
+import { TelemetryData, CommandPayload, AlertItem } from '../model/TelemetryModel';
 
 /**
  * 空间站端云 HTTP 通信工具类
@@ -65,5 +65,35 @@ export class HttpUtil {
       httpRequest.destroy();
     }
     return false;
+  }
+
+  /**
+   * 拉取云端最近告警列表摘要
+   */
+  public static async fetchRecentAlerts(limit: number = 5): Promise<AlertItem[] | null> {
+    const httpRequest = http.createHttp();
+    const url = `${Constants.BASE_URL}/api/alerts?device_id=${Constants.DEVICE_ID}&limit=${limit}`;
+
+    try {
+      const response = await httpRequest.request(url, {
+        method: http.RequestMethod.GET,
+        readTimeout: 1500,
+        connectTimeout: 1500,
+        header: {
+          'Content-Type': 'application/json'
+        }
+      });
+
+      if (response.responseCode === 200 && response.result) {
+        const rawStr = typeof response.result === 'string' ? response.result : JSON.stringify(response.result);
+        const list: AlertItem[] = JSON.parse(rawStr);
+        return list;
+      }
+    } catch (err) {
+      // 网络静默异常，避免阻塞UI流水
+    } finally {
+      httpRequest.destroy();
+    }
+    return null;
   }
 }

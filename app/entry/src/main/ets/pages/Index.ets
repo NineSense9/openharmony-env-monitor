@@ -24,7 +24,6 @@ struct Index {
   @State showSplash: boolean = true;
   @State currentIndex: number = 0;
   private tabsController: TabsController = new TabsController();
-
   aboutToAppear() {
     this.viewModel.startPolling(() => {
       this.refreshTrigger++;
