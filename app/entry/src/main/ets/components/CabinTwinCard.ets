@@ -11,7 +11,17 @@ export struct CabinTwinCard {
   @State fanRotation: number = 0;
   private fanTimerId: number = -1;
 
-  aboutToAppear() {
+  private setFanVisible(visible: boolean): void {
+    if (!visible) {
+      if (this.fanTimerId !== -1) {
+        clearInterval(this.fanTimerId);
+        this.fanTimerId = -1;
+      }
+      return;
+    }
+    if (this.fanTimerId !== -1) {
+      return;
+    }
     this.fanTimerId = setInterval(() => {
       if (this.telemetry.motor_on) {
         let step = 15;
@@ -26,10 +36,8 @@ export struct CabinTwinCard {
     }, 30);
   }
 
-  aboutToDisappear() {
-    if (this.fanTimerId !== -1) {
-      clearInterval(this.fanTimerId);
-    }
+  aboutToDisappear(): void {
+    this.setFanVisible(false);
   }
 
   build() {
@@ -261,6 +269,9 @@ export struct CabinTwinCard {
             }
             .width(30)
             .height(30)
+            .onVisibleAreaChange([0.0], (isVisible: boolean, _ratio: number) => {
+              this.setFanVisible(isVisible);
+            })
             .margin({ bottom: 4 })
 
             Text(this.telemetry.motor_on ? `PWM L${this.telemetry.fan_speed}` : '风机待命')

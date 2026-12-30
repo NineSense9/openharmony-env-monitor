@@ -52,7 +52,17 @@ export struct ControlSection {
     customStyle: true
   });
 
-  aboutToAppear() {
+  private setFanVisible(visible: boolean): void {
+    if (!visible) {
+      if (this.fanTimerId !== -1) {
+        clearInterval(this.fanTimerId);
+        this.fanTimerId = -1;
+      }
+      return;
+    }
+    if (this.fanTimerId !== -1) {
+      return;
+    }
     // 动态矢量风扇根据档位改变旋转速度
     this.fanTimerId = setInterval(() => {
       if (this.isMotorRunning) {
@@ -68,10 +78,8 @@ export struct ControlSection {
     }, 30);
   }
 
-  aboutToDisappear() {
-    if (this.fanTimerId !== -1) {
-      clearInterval(this.fanTimerId);
-    }
+  aboutToDisappear(): void {
+    this.setFanVisible(false);
   }
 
   private executePendingAction(): void {
@@ -168,6 +176,9 @@ export struct ControlSection {
               .width(15)
               .height(15)
               .rotate({ angle: this.fanRotation })
+              .onVisibleAreaChange([0.0], (isVisible: boolean, _ratio: number) => {
+                this.setFanVisible(isVisible);
+              })
 
             Text('风机转速档位 (PWM 硬件驱动)')
               .fontSize(12)
